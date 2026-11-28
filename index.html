@@ -20,111 +20,383 @@
     .attribution a { color: hsl(228, 45%, 44%); }
   </style>
 </head>
-<body class="bg-[linear-gradient(180deg,#040918_0%,#091540_100%)] bg-cover min-h-screen bg-no-repeat font-['Noto_Sans'] text-white">
+<body class="bg-[linear-gradient(180deg,#040918_0%,#091540_100%)] bg-cover min-h-screen bg-no-repeat font-['Noto_Sans'] text-white items-center">
 
 
-<div class="bg-[hsl(226_11%_37%)] m-8 w-[500px] lg:w-[1350px] lg:mx-[80px] rounded-lg flex flex-row lg:gap-[1130px] gap-[220px] mx-[70px]">
-  <img src="assets/images/logo.svg" alt="logo" class="p-2  lg:h-[50px]">
-  <img src="assets/images/icon-sun.svg" alt="sun" class="bg-gray-500  lg:mt-2 m-2   p-4 lg:w-[35px] lg:h-[35px] rounded-lg lg:p-2">
+
+<div class="bg-[hsl(226_25%_17%)] m-4 lg:mx-20 rounded-lg flex items-center justify-between px-4 py-2 w-[400px] mx-auto lg:w-[1230px] lg:mx-auto">
+
+  <img src="assets/images/logo.svg" alt="logo" class="h-10">
+<button>
+  <img src="assets/images/icon-sun.svg" alt="sun"
+    class="bg-gray-500 p-2 w-9 h-9 rounded-lg">
+</button>
 </div>
 
 
-<div class="flex flex-col m-8 lg:mx-[80px] mx-[70px] ">
-  <section class="flex lg:flex-row flex-col gap-8 lg:gap-[250px] lg:gap-[900px] ">
-  <h1 class="lg:text-2xl font-bold text-5xl px-[60px] lg:px-0">Extensions List</h1>
-<nav class="flex flex-row gap-4 lg:px-0 px-[130px]">
-  <button class="bg-gray-500 px-4 py-2 rounded-3xl">All</button>
-  <button class="bg-gray-500 px-4 py-2 rounded-3xl">Active</button> 
-  <button class="bg-gray-500 px-4 py-2 rounded-3xl">Inactive</button> 
-  </nav>
-</section>
+
+<div class="flex flex-col m-4 lg:mx-20">
+
+  <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 items-center lg:w-[1230px] lg:mx-auto">
+
+    <h1 class="text-3xl lg:text-2xl font-bold">
+      Extensions List
+    </h1>
+
+    <nav class="flex flex-row gap-4">
+
+      <button class="bg-[hsl(226_25%_17%)] border-[0.1px] border-[hsl(226,11%,37%)] px-4 py-2 rounded-3xl">
+        All
+      </button>
+
+      <button class="bg-[hsl(226_25%_17%)] border-[0.1px] border-[hsl(226,11%,37%)] px-4 py-2 rounded-3xl">
+        Active
+      </button>
+
+      <button class="bg-[hsl(226_25%_17%)] border-[0.1px] border-[hsl(226,11%,37%)] px-4 py-2 rounded-3xl">
+        Inactive
+      </button>
+
+    </nav>
+
+  </section>
+
+</div>
   <!-- If you plan to use the JSON file to populate the data dynamically, you can delete the content below -->
-<section class="flex lg:flex-col flex-col gap-6 my-4">
-  <div class="flex flex-col lg:flex-row  gap-4">
-    <div class="bg-gray-500 p-4 rounded-3xl">
-      <div class="flex gap-2">
-      <img src="assets/images/logo-devlens.svg">
-      <div class="flex flex-col">
- <span class="pt-4">DevLens</span> 
+<section class="flex flex-col gap-6 my-6 mx-4 lg:mx-20 items-center">
  
- <p> Quickly inspect page layouts and visualize element boundaries. </p>
- </div>
- </div>
- <button> Remove </button>
+<div class="flex flex-col lg:flex-row gap-4">
+
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-devlens.svg">
+      <div class="flex flex-col pl-2">
+        <span class="text-[#F1F2F6] font-bold">DevLens</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Quickly inspect page layouts and visualize element boundaries.</p>
+      </div>
     </div>
-    <div class="bg-gray-500 p-4 rounded-3xl">
-  StyleSpy
-  Instantly analyze and copy CSS from any webpage element.
-  Remove
+    <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
 </div>
-<div class="bg-gray-500 p-4 rounded-3xl">
-  SpeedBoost
-  Optimizes browser resource usage to accelerate page loading.
-  Remove
   </div>
+
+  
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px] ">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-style-spy.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">StyleSpy</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Instantly analyze and copy CSS from any webpage element.</p>
+      </div>
+    </div>
+    <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
 </div>
+  </div>
+
+
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2 ">
+      <img src="assets/images/logo-speed-boost.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">SpeedBoost</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Optimizes browser resource usage to accelerate page loading.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
+</div>
+
 
 
 <div class="flex flex-col lg:flex-row gap-4">
-  <div class="bg-gray-500 p-4 rounded-3xl">
-  JSONWizard
-  Formats, validates, and prettifies JSON responses in-browser.
-  Remove
+
+ 
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-json-wizard.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">JSONWizard</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Formats, validates, and prettifies JSON responses in-browser.</p>
+      </div>
+    </div>
+     <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
   </div>
 
-  <div class="bg-gray-500 p-4 rounded-3xl">
-  TabMaster Pro
-  Organizes browser tabs into groups and sessions.
-  Remove
+
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2 pl-2">
+      <img src="assets/images/logo-tab-master-pro.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">TabMaster Pro</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Organizes browser tabs into groups and sessions.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
+
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-viewport-buddy.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">ViewportBuddy</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Simulates various screen resolutions directly within the browser.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
 </div>
 
-<div class="bg-gray-500 p-4 rounded-3xl">
-  ViewportBuddy
-  Simulates various screen resolutions directly within the browser.
-  Remove
-  </div>
-</div>
 
 
 <div class="flex flex-col lg:flex-row gap-4">
-  <div class="bg-gray-500 p-4 rounded-3xl">
-  Markup Notes
-  Enables annotation and notes directly onto webpages for collaborative debugging.
-  Remove
-</div>
 
-<div class="bg-gray-500 p-4 rounded-3xl">
-  GridGuides
-  Overlay customizable grids and alignment guides on any webpage.
-  Remove
-</div>
+  
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-markup-notes.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">Markup Notes</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Enables annotation and notes directly onto webpages for collaborative debugging.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
 
-<div class="bg-gray-500 p-4 rounded-3xl">
-  Palette Picker
-  Instantly extracts color palettes from any webpage.
-  Remove
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
   </div>
+
+  
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-grid-guides.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">GridGuides</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Overlay customizable grids and alignment guides on any webpage.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
+  
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-palette-picker.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">Palette Picker</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Instantly extracts color palettes from any webpage.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
 </div>
 
 
+<!-- Fourth Row -->
 <div class="flex flex-col lg:flex-row gap-4">
-  <div class="bg-gray-500 p-4 rounded-3xl">
-  LinkChecker
-  Scans and highlights broken links on any page.
-  Remove
-</div>
 
-<div class="bg-gray-500 p-4 rounded-3xl">
-  DOM Snapshot
-  Capture and export DOM structures quickly.
-  Remove
-</div>
+  <!-- LinkChecker -->
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-link-checker.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">LinkChecker</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Scans and highlights broken links on any page.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
 
-<div class="bg-gray-500 p-4 rounded-3xl">
-  ConsolePlus
-  Enhanced developer console with advanced filtering and logging.
-  Remove
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
   </div>
+
+  <!-- DOM Snapshot -->
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-dom-snapshot.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">DOM Snapshot</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Capture and export DOM structures quickly.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
+  <!-- ConsolePlus -->
+  <div class=" border-[0.1px] border-[hsl(226,11%,37%)] bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+    <div class="flex gap-2">
+      <img src="assets/images/logo-console-plus.svg">
+      <div class="flex flex-col pl-2">
+        <span class="pt-4 font-bold">ConsolePlus</span>
+        <p class=" text-sm text-[hsl(0,0%,78%)] pt-2">Enhanced developer console with advanced filtering and logging.</p>
+      </div>
+    </div>
+      <div class="flex flex-row gap-[240px] pt-10">
+    <button class="border border-[hsl(226,11%,37%)] text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">Remove</button>
+    <label class="relative inline-flex items-center cursor-pointer">
+  <input
+    type="checkbox"
+    id="toggle-devlens"
+    class="sr-only peer"
+    checked
+  >
+
+  <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
+
+  <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
+</label>
+</div>
+  </div>
+
+</div>
   </div>
 
 
@@ -132,7 +404,7 @@
 </div>
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+    Coded by <a href="#">HAYATI</a>.
   </footer>
 </body>
 </html>
