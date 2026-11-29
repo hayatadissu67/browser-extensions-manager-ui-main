@@ -4,22 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  >
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Browser Extensions Manager</title>
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class'
-    }
-  </script>
-
+  
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-
-  <title>Frontend Mentor | Browser extensions manager UI</title>
+  
+  <script>
+    tailwind.config = {
+      darkMode: "class"
+    };
+  </script>
 
   <style>
     .attribution {
@@ -31,47 +34,87 @@
       color: hsl(228, 45%, 44%);
     }
   </style>
+  
+  <style>
+  body {
+    background: white;
+    color: #091540;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  body.dark {
+    background: linear-gradient(180deg, #040918 0%, #091540 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+  }
+</style>
 </head>
 
-<body class="dark min-h-screen bg-white dark:bg-gradient-to-b dark:from-[#040918] dark:to-[#091540] font-['Noto_Sans'] text-[#091540] dark:text-white">
+<body class="min-h-screen bg-white text-[#091540] font-['Noto_Sans'] transition-colors duration-300">
 
-  <!-- Header -->
-  <header class="bg-white dark:bg-[hsl(226_25%_17%)] m-4 rounded-lg flex items-center justify-between px-4 py-2 w-[400px] mx-auto lg:w-[1230px] lg:mx-auto border border-[#DCE5F0] dark:border-transparent">
+ 
 
-    <img src="assets/images/logo.svg" alt="logo" class="h-10">
+  <header class="flex items-center justify-between bg-gray-100 dark:bg-[hsl(226_25%_17%)] m-4 lg:mx-auto rounded-xl px-4 py-2 w-auto lg:w-[1230px] transition-colors duration-300">
 
-    <button id="theme-toggle" type="button" aria-label="Change theme">
+    
+    <img
+      src="assets/images/logo.svg"
+      alt="Extensions Manager Logo"
+      class="h-10"
+    >
+
+    
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle theme"
+      class="bg-gray-200 dark:bg-gray-500 p-2 rounded-lg transition-colors duration-300"
+    >
       <img
         id="theme-icon"
         src="assets/images/icon-sun.svg"
-        alt="Change theme"
-        class="bg-gray-200 dark:bg-gray-500 p-2 w-9 h-9 rounded-lg"
+        alt="Switch to light mode"
+        class="w-5 h-5"
       >
     </button>
 
   </header>
 
 
-  <!-- Heading and Navigation -->
-  <div class="flex flex-col m-4 lg:mx-20">
+  <main class="flex flex-col m-4 lg:mx-auto lg:w-[1230px]">
 
-    <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 items-center lg:w-[1230px] lg:mx-auto">
+    <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 items-center">
 
       <h1 class="text-3xl lg:text-2xl font-bold">
         Extensions List
       </h1>
 
-      <nav class="flex flex-row gap-4">
+      
+      <nav class="flex flex-row gap-4" aria-label="Extension filters">
 
-        <button class="bg-white dark:bg-[hsl(226_25%_17%)] border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-white px-4 py-2 rounded-3xl hover:bg-[#F05B57] hover:text-white transition-colors">
+        <button
+          data-filter="all"
+          aria-pressed="true"
+          class="bg-[#F05B57] text-white px-4 py-2 rounded-3xl transition-colors"
+        >
           All
         </button>
 
-        <button class="bg-white dark:bg-[hsl(226_25%_17%)] border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-white px-4 py-2 rounded-3xl hover:bg-[#F05B57] hover:text-white transition-colors">
+        <button
+          data-filter="active"
+          aria-pressed="false"
+          class="bg-gray-100 dark:bg-[hsl(226_25%_17%)] border border-gray-200 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-white px-4 py-2 rounded-3xl transition-colors"
+        >
           Active
         </button>
 
-        <button class="bg-white dark:bg-[hsl(226_25%_17%)] border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-white px-4 py-2 rounded-3xl hover:bg-[#F05B57] hover:text-white transition-colors">
+        <button
+          data-filter="inactive"
+          aria-pressed="false"
+          class="bg-gray-100 dark:bg-[hsl(226_25%_17%)] border border-gray-200 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-white px-4 py-2 rounded-3xl transition-colors"
+        >
           Inactive
         </button>
 
@@ -79,584 +122,365 @@
 
     </section>
 
-  </div>
 
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
 
-  <!-- Extensions Cards -->
-  <section class="flex flex-col gap-6 my-6 mx-4 lg:mx-20 items-center">
-
-
-    <!-- FIRST ROW -->
-    <div class="flex flex-col lg:flex-row gap-4">
-
-
-      <!-- DevLens -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-devlens.svg" alt="DevLens logo">
+          <img src="assets/images/logo-devlens.svg" alt="DevLens logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              DevLens
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">DevLens</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Quickly inspect page layouts and visualize element boundaries.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-devlens" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- StyleSpy -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-style-spy.svg" alt="StyleSpy logo">
+          <img src="assets/images/logo-style-spy.svg" alt="StyleSpy logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              StyleSpy
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">StyleSpy</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Instantly analyze and copy CSS from any webpage element.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-stylespy" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- SpeedBoost -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-speed-boost.svg" alt="SpeedBoost logo">
+          <img src="assets/images/logo-speed-boost.svg" alt="SpeedBoost logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              SpeedBoost
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">SpeedBoost</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Optimizes browser resource usage to accelerate page loading.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-speedboost" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
-    </div>
 
-
-    <!-- SECOND ROW -->
-    <div class="flex flex-col lg:flex-row gap-4">
-
-
-      <!-- JSONWizard -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-json-wizard.svg" alt="JSONWizard logo">
+          <img src="assets/images/logo-json-wizard.svg" alt="JSONWizard logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              JSONWizard
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">JSONWizard</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Formats, validates, and prettifies JSON responses in-browser.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
-            <input type="checkbox" id="toggle-jsonwizard" class="sr-only peer" checked>
-
+            <input type="checkbox" id="toggle-jsonwizard" class="sr-only peer">
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- TabMaster Pro -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-tab-master-pro.svg" alt="TabMaster Pro logo">
+          <img src="assets/images/logo-tab-master-pro.svg" alt="TabMaster Pro logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              TabMaster Pro
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">TabMaster Pro</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Organizes browser tabs into groups and sessions.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-tabmaster" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- ViewportBuddy -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-viewport-buddy.svg" alt="ViewportBuddy logo">
+          <img src="assets/images/logo-viewport-buddy.svg" alt="ViewportBuddy logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              ViewportBuddy
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">ViewportBuddy</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Simulates various screen resolutions directly within the browser.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
-            <input type="checkbox" id="toggle-viewportbuddy" class="sr-only peer" checked>
-
+            <input type="checkbox" id="toggle-viewportbuddy" class="sr-only peer">
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
-    </div>
 
-
-    <!-- THIRD ROW -->
-    <div class="flex flex-col lg:flex-row gap-4">
-
-
-      <!-- Markup Notes -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-markup-notes.svg" alt="Markup Notes logo">
+          <img src="assets/images/logo-markup-notes.svg" alt="Markup Notes logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              Markup Notes
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">Markup Notes</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Enables annotation and notes directly onto webpages for collaborative debugging.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-markupnotes" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- GridGuides -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-grid-guides.svg" alt="GridGuides logo">
+          <img src="assets/images/logo-grid-guides.svg" alt="GridGuides logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              GridGuides
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">GridGuides</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Overlay customizable grids and alignment guides on any webpage.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
-            <input type="checkbox" id="toggle-gridguides" class="sr-only peer" checked>
-
+            <input type="checkbox" id="toggle-gridguides" class="sr-only peer">
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- Palette Picker -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-palette-picker.svg" alt="Palette Picker logo">
+          <img src="assets/images/logo-palette-picker.svg" alt="Palette Picker logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              Palette Picker
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">Palette Picker</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Instantly extracts color palettes from any webpage.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-palettepicker" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
-    </div>
 
-
-    <!-- FOURTH ROW -->
-    <div class="flex flex-col lg:flex-row gap-4">
-
-
-      <!-- LinkChecker -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-link-checker.svg" alt="LinkChecker logo">
+          <img src="assets/images/logo-link-checker.svg" alt="LinkChecker logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              LinkChecker
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">LinkChecker</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Scans and highlights broken links on any page.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
-            <input type="checkbox" id="toggle-linkchecker" class="sr-only peer" checked>
-
+            <input type="checkbox" id="toggle-linkchecker" class="sr-only peer">
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- DOM Snapshot -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-dom-snapshot.svg" alt="DOM Snapshot logo">
+          <img src="assets/images/logo-dom-snapshot.svg" alt="DOM Snapshot logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              DOM Snapshot
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">DOM Snapshot</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Capture and export DOM structures quickly.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
-            <input type="checkbox" id="toggle-domsnapshot" class="sr-only peer" checked>
-
+            <input type="checkbox" id="toggle-domsnapshot" class="sr-only peer">
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
 
-      <!-- ConsolePlus -->
-      <div class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl w-[400px]">
+      <div data-extension-card class="border border-gray-200 dark:border-[hsl(226,11%,37%)] bg-white dark:bg-[hsl(226_25%_17%)] p-4 rounded-3xl transition-colors duration-300">
 
         <div class="flex gap-2">
-
-          <img src="assets/images/logo-console-plus.svg" alt="ConsolePlus logo">
+          <img src="assets/images/logo-console-plus.svg" alt="ConsolePlus logo" class="w-12 h-12">
 
           <div class="flex flex-col pl-2">
-
-            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">
-              ConsolePlus
-            </span>
-
-            <p class="text-sm text-[#535B6B] dark:text-[hsl(0,0%,78%)] pt-2">
+            <span class="font-bold text-[#091540] dark:text-[#F1F2F6]">ConsolePlus</span>
+            <p class="text-sm text-gray-600 dark:text-[hsl(0,0%,78%)] pt-2">
               Enhanced developer console with advanced filtering and logging.
             </p>
-
           </div>
-
         </div>
 
         <div class="flex items-center justify-between pt-10">
-
-          <button class="border border-[#DCE5F0] dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-white transition-colors">
+          <button data-remove class="border border-gray-300 dark:border-[hsl(226,11%,37%)] text-[#091540] dark:text-[#F1F2F6] text-sm px-4 py-1 rounded-full hover:bg-[#F05B57] hover:text-[#060C24] transition-colors">
             Remove
           </button>
 
           <label class="relative inline-flex items-center cursor-pointer">
-
             <input type="checkbox" id="toggle-consoleplus" class="sr-only peer" checked>
-
             <div class="w-10 h-5 bg-[#596071] rounded-full peer-checked:bg-[#F05B57] transition-colors"></div>
-
             <span class="absolute left-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></span>
-
           </label>
-
         </div>
 
       </div>
 
-    </div>
+    </section>
 
-  </section>
+  </main>
 
 
-  <!-- Footer -->
-  <footer class="attribution text-[#535B6B] dark:text-white py-4">
+
+  <footer class="attribution text-gray-600 dark:text-gray-300 py-4">
 
     Challenge by
-    <a href="https://www.frontendmentor.io?ref=challenge">
+    <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">
       Frontend Mentor
     </a>.
 
-    Coded by
-    <a href="#">
-      HAYATI
-    </a>.
+    Coded by <a href="#">HAYATI</a>.
 
   </footer>
 
 
-  <!-- Theme Toggle JavaScript -->
-  <script>
-
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
-
-    themeToggle.addEventListener("click", () => {
-
-      document.body.classList.toggle("dark");
-
-      if (document.body.classList.contains("dark")) {
-
-        themeIcon.src = "assets/images/icon-sun.svg";
-        themeIcon.alt = "Switch to light mode";
-
-      } else {
-
-        themeIcon.src = "assets/images/icon-moon.svg";
-        themeIcon.alt = "Switch to dark mode";
-
-      }
-
-    });
-
-  </script>
+  
+  <script type="module" src="/src/main.ts"></script>
 
 </body>
 </html>
